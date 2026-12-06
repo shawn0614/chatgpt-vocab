@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON VOCAB｜單字練習</title>
+<style>
+:root{--bg:#080b16;--panel:#10172a;--panel2:#0c1222;--cyan:#39f5ff;--pink:#ff42c8;--purple:#9b6cff;--text:#eef7ff;--muted:#8c9ab5;--line:#253653;--good:#5bffb1;--bad:#ff6489}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#14234a 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#32133d 0,transparent 30%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans TC",Arial,sans-serif}
+.wrap{width:min(980px,calc(100% - 32px));margin:36px auto 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{font-size:14px;letter-spacing:4px;color:var(--cyan);font-weight:800;text-shadow:0 0 14px #39f5ff88}.brand span{color:var(--pink)}h1{font-size:clamp(27px,5vw,42px);margin:8px 0 0;letter-spacing:1px}.sub{color:var(--muted);font-size:13px;margin-top:7px}
+.pill{border:1px solid #39f5ff66;color:var(--cyan);border-radius:99px;padding:8px 13px;font-size:12px;white-space:nowrap;box-shadow:0 0 18px #39f5ff16}
+.panel{background:linear-gradient(145deg,#121c32ee,#0d1324f2);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 50px #0006, inset 0 1px #ffffff0b;margin-bottom:17px}
+.panel h2{font-size:15px;letter-spacing:1px;margin:0 0 16px;color:#d9eaff}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 8px}.field input,.field select{width:100%;background:#080e1d;border:1px solid #2b3d5d;border-radius:10px;padding:12px 13px;color:var(--text);outline:none;font-size:14px}.field input:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #39f5ff18}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer;color:#07101a;background:linear-gradient(100deg,var(--cyan),#8cffff);box-shadow:0 0 18px #39f5ff38;transition:.18s}button:hover{transform:translateY(-1px);filter:brightness(1.08)}button.secondary{color:#e7f3ff;background:#1a2942;border:1px solid #3a5275;box-shadow:none}button.pink{color:#160817;background:linear-gradient(100deg,var(--pink),#ff9be4);box-shadow:0 0 18px #ff42c833}button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.status{font-size:12px;color:var(--muted);margin-top:12px;min-height:17px}.status.ok{color:var(--good)}.status.err{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:17px}.stat{padding:14px 16px;border-radius:14px;background:#10182a;border:1px solid #263653}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin-top:5px;color:var(--cyan)}
+.quiz{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.tag{font-size:11px;letter-spacing:2px;color:var(--pink);margin-bottom:15px}.question{font-size:clamp(25px,5vw,38px);font-weight:800;line-height:1.35;margin-bottom:9px;word-break:break-word}.pos{color:var(--muted);font-size:14px;margin-bottom:20px}.answer{width:min(460px,100%);display:flex;gap:8px}.answer input{min-width:0;flex:1;background:#080e1d;border:1px solid #385074;border-radius:10px;padding:14px;color:white;font-size:17px;outline:none}.answer input:focus{border-color:var(--cyan);box-shadow:0 0 16px #39f5ff20}.feedback{min-height:24px;margin-top:13px;font-size:13px}.feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}.progress{height:5px;background:#202d45;border-radius:9px;overflow:hidden;width:100%;margin-top:22px}.progress>div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));width:0%;transition:width .25s}
+.hidden{display:none!important}.resultline{font-size:17px;margin:8px 0 18px}.resultline strong{font-size:30px;color:var(--cyan)}.wordlist{display:grid;gap:8px}.wordrow{display:grid;grid-template-columns:1.1fr .7fr 1.1fr auto;gap:10px;align-items:center;padding:10px 12px;background:#0a1120;border:1px solid #243451;border-radius:10px;font-size:13px}.wordrow .en{color:var(--cyan);font-weight:700}.wordrow .zh{color:#e7d7ff}.wordrow .posx{color:var(--muted)}.empty{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+.tabs{display:flex;gap:8px;margin-bottom:13px}.tab{background:transparent;color:var(--muted);border:1px solid #293b58;box-shadow:none}.tab.active{color:var(--cyan);border-color:#39f5ff88;background:#10243a}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.stats{gap:7px}.stat{padding:11px}.wordrow{grid-template-columns:1fr 1fr}.wordrow button{grid-column:span 2}.panel{padding:17px}}
+
+
+/* Neon tubes: bright at the edge, with a soft halo fading outward */
+:root {
+  --neon-c1: 57,245,255;
+  --neon-c2: 155,108,255;
+  --neon-c3: 255,66,200;
+}
+@property --neon-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes neon-cycle {
+  to { --neon-angle: 360deg; }
+}
+.panel,.stat,.wordrow {
+  position:relative;
+  isolation:isolate;
+  border:1px solid transparent;
+  background-clip:padding-box;
+}
+.panel::before,.stat::before,.wordrow::before {
+  content:"";
+  position:absolute;
+  inset:-1px;
+  padding:1.5px;
+  border-radius:inherit;
+  background:conic-gradient(from var(--neon-angle),
+    rgb(var(--neon-c1)),rgb(var(--neon-c2)),rgb(var(--neon-c3)),rgb(var(--neon-c1)));
+  animation:neon-cycle 14s linear infinite;
+  pointer-events:none;
+  z-index:-1;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+}
+.panel::after,.stat::after,.wordrow::after {
+  content:"";
+  position:absolute;
+  inset:-5px;
+  border-radius:inherit;
+  background:conic-gradient(from var(--neon-angle),
+    rgba(var(--neon-c1),.9),rgba(var(--neon-c2),.75),
+    rgba(var(--neon-c3),.85),rgba(var(--neon-c1),.9));
+  filter:blur(13px);
+  opacity:.38;
+  z-index:-2;
+  pointer-events:none;
+  animation:neon-cycle 14s linear infinite;
+}
+.field input,.field select,.answer input {
+  border:1px solid transparent;
+  background:
+    linear-gradient(#080e1d,#080e1d) padding-box,
+    conic-gradient(from var(--neon-angle),
+      rgb(var(--neon-c1)),rgb(var(--neon-c2)),rgb(var(--neon-c3)),rgb(var(--neon-c1))) border-box;
+  animation:neon-cycle 14s linear infinite;
+}
+.field input:focus,.field select:focus,.answer input:focus {
+  box-shadow:0 0 0 3px rgba(var(--neon-c1),.12),0 0 18px rgba(var(--neon-c1),.28);
+}
+.rgb-button {
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:50;
+  width:42px;
+  height:42px;
+  padding:0;
+  border-radius:50%;
+  color:#fff;
+  font-size:11px;
+  letter-spacing:.5px;
+  border:1px solid rgba(255,255,255,.55);
+  background:
+    radial-gradient(circle at 50% 45%,rgba(255,255,255,.95) 0 4%,transparent 35%),
+    conic-gradient(rgb(var(--neon-c1)),rgb(var(--neon-c2)),rgb(var(--neon-c3)),rgb(var(--neon-c1)));
+  box-shadow:0 0 10px rgba(var(--neon-c1),.9),0 0 24px rgba(var(--neon-c2),.65),0 0 42px rgba(var(--neon-c3),.35);
+  animation:rgb-breathe 3.8s ease-in-out infinite;
+}
+@keyframes rgb-breathe {
+  0%,100% { filter:brightness(.95); box-shadow:0 0 10px rgba(var(--neon-c1),.8),0 0 24px rgba(var(--neon-c2),.55),0 0 42px rgba(var(--neon-c3),.3); }
+  50% { filter:brightness(1.2); box-shadow:0 0 15px rgba(var(--neon-c1),1),0 0 32px rgba(var(--neon-c2),.75),0 0 55px rgba(var(--neon-c3),.48); }
+}
+@media(max-width:700px){.rgb-button{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce) {
+  .panel::before,.panel::after,.stat::before,.stat::after,
+  .field input,.field select,.answer input,.wordrow::before,.wordrow::after,
+  .rgb-button { animation:none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div><h1>單字練習室</h1></div><div class="pill" id="bankBadge">單字庫 0 字</div></header>
+
+<section class="panel">
+<h2>01 / 單字庫匯入</h2>
+<div class="grid">
+ <div class="field"><label>Google 試算表連結（需設為知道連結者可檢視）</label><input id="sheetUrl" placeholder="貼上 Google Sheets 網址"></div>
+ <div class="field"><label>工作表 GID</label><input id="gid" value="0" placeholder="0"></div>
+ 
+</div>
+<div class="actions"><button id="loadSheet">匯入 Google 試算表</button><button class="secondary" id="clearBank">清除單字庫</button></div>
+<div class="status" id="importStatus">欄位順序：英文｜詞性｜中文（第一列可為標題）</div>
+</section>
+
+<div class="stats">
+ <div class="stat"><small>單字總數</small><strong id="totalCount">0</strong></div>
+ <div class="stat"><small>錯題數</small><strong id="wrongCount">0</strong></div>
+ <div class="stat"><small>本次答對</small><strong id="correctCount">0</strong></div>
+</div>
+
+<section class="panel">
+<h2>02 / 練習設定</h2>
+<div class="grid">
+ <div class="field"><label>測驗方向</label><select id="mode"><option value="zh-en">中翻英</option><option value="en-zh">英翻中</option></select></div>
+ <div class="field"><label>題數</label><input id="count" type="number" min="1" value="10"></div>
+ <div class="field"><label>題目來源</label><select id="source"><option value="all">全部單字</option><option value="wrong">錯題庫</option></select></div>
+</div>
+<div class="actions"><button id="startQuiz">開始測驗</button><button class="secondary" id="showWrong">查看錯題庫</button></div>
+<div class="status" id="quizStatus"></div>
+</section>
+
+<section class="panel quiz hidden" id="quizPanel">
+<div class="tag" id="qIndex">QUESTION 01</div><div class="question" id="question"></div><div class="pos" id="questionPos"></div>
+<div class="answer"><input id="answerInput" autocomplete="off" placeholder="輸入答案"><button id="submitAnswer">送出</button></div>
+<div class="feedback" id="feedback"></div><div class="progress"><div id="progressBar"></div></div>
+</section>
+
+<section class="panel hidden" id="resultPanel">
+<h2>03 / 測驗結果</h2><div class="resultline">答對 <strong id="score">0/0</strong></div>
+<div class="actions"><button id="retryWrong" class="pink">重新練習本次錯題</button><button class="secondary" id="again">再測一次</button></div>
+</section>
+
+<section class="panel hidden" id="wrongPanel">
+<div class="top" style="margin:0 0 14px"><h2 style="margin:0">04 / 錯題庫</h2><button class="secondary" id="closeWrong">收合</button></div>
+<div id="wrongList" class="wordlist"></div>
+<div class="actions"><button class="pink" id="practiceWrong">開始錯題測驗</button><button class="secondary" id="clearWrong">清空錯題庫</button></div>
+</section>
+</div>
+<button class="rgb-button" id="randomRgb" type="button" aria-label="隨機更換燈條顏色" title="隨機更換燈條顏色">RGB</button>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let words=[],wrong=[],queue=[],index=0,correct=0,sessionWrong=[],lastSource='all',lastMode='zh-en',locked=false,quizUsesMainBank=false;
+const norm=s=>String(s??'').trim();
+function update(){
+ $('bankBadge').textContent=`單字庫 ${words.length} 字`;
+ $('totalCount').textContent=words.length;
+ $('wrongCount').textContent=wrong.length;
+ $('correctCount').textContent=correct;
+}
+function setStatus(id,msg,type=''){ $(id).textContent=msg;$(id).className='status '+type; }
+function parseCSV(text){
+ const rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];
+  if(c==='"'&&quoted&&n==='"'){cell+='"';i++}
+  else if(c==='"')quoted=!quoted;
+  else if(c===','&&!quoted){row.push(cell);cell=''}
+  else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&n==='\n')i++;row.push(cell);if(row.some(x=>norm(x)))rows.push(row);row=[];cell=''}
+  else cell+=c;
+ }
+ row.push(cell);if(row.some(x=>norm(x)))rows.push(row);return rows;
+}
+function importRows(rows){
+ const clean=rows.map(r=>({en:norm(r[0]),pos:norm(r[1]),zh:norm(r[2])}))
+ .filter(w=>w.en&&w.zh&&!/^(英文|english)$/i.test(w.en));
+ const seen=new Set();words=clean.filter(w=>{const k=w.en.toLowerCase();if(seen.has(k))return false;seen.add(k);return true});
+ wrong=wrong.filter(w=>words.some(x=>x.en.toLowerCase()===w.en.toLowerCase()));
+ localStorage.setItem('neonVocabWords',JSON.stringify(words));localStorage.setItem('neonVocabWrong',JSON.stringify(wrong));
+ const initialStart=words.length?Math.floor(Math.random()*words.length):0;
+ localStorage.setItem('neonVocabNextIndex',String(initialStart));update();
+ setStatus('importStatus',`成功匯入 ${words.length} 個單字`,'ok');
+}
+function sheetCsvUrl(raw,gid){
+ try{const u=new URL(raw);const m=u.pathname.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);if(!m)return null;return `https://docs.google.com/spreadsheets/d/${m[1]}/gviz/tq?tqx=out:csv&gid=${encodeURIComponent(gid||'0')}`}
+ catch{return null}
+}
+$('loadSheet').onclick=async()=>{
+ const url=sheetCsvUrl($('sheetUrl').value.trim(),$('gid').value.trim());
+ if(!url){setStatus('importStatus','請輸入有效的 Google 試算表網址','err');return}
+ setStatus('importStatus','正在讀取試算表…');
+ try{const res=await fetch(url);if(!res.ok)throw Error('讀取失敗');const txt=await res.text();if(txt.trim().startsWith('<'))throw Error('試算表無法公開讀取，請確認分享權限');importRows(parseCSV(txt))}
+ catch(e){setStatus('importStatus','匯入失敗：請確認試算表已開放檢視，或改用 CSV 匯入。','err')}
+};
+$('clearBank').onclick=()=>{if(!confirm('確定清除單字庫？'))return;words=[];wrong=[];localStorage.removeItem('neonVocabWords');localStorage.removeItem('neonVocabWrong');localStorage.removeItem('neonVocabNextIndex');update();setStatus('importStatus','單字庫已清除')};
+function getNextMainIndex(){
+ const saved=Number(localStorage.getItem('neonVocabNextIndex'));
+ return Number.isInteger(saved)&&saved>=0&&saved<words.length?saved:Math.floor(Math.random()*words.length);
+}
+function begin(list,mode,source='all'){
+ if(!list.length){setStatus('quizStatus','目前沒有可測驗的單字','err');return}
+ lastMode=mode;lastSource=source;quizUsesMainBank=source==='all';
+ const amount=Math.min(Math.max(1,Number($('count').value)||1),list.length);
+ if(quizUsesMainBank){
+   const start=getNextMainIndex();
+   queue=Array.from({length:amount},(_,i)=>words[(start+i)%words.length]);
+ }else{
+   const orderedWrong=words.filter(w=>list.some(x=>x.en.toLowerCase()===w.en.toLowerCase()));
+   queue=orderedWrong.slice(0,amount);
+ }
+ index=0;correct=0;sessionWrong=[];locked=false;update();
+ $('resultPanel').classList.add('hidden');$('quizPanel').classList.remove('hidden');showQuestion();
+ $('quizPanel').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function showQuestion(){
+ if(index>=queue.length){finish();return}
+ const w=queue[index],zhEn=lastMode==='zh-en';
+ $('qIndex').textContent=`QUESTION ${String(index+1).padStart(2,'0')} / ${queue.length}`;
+ $('question').textContent=zhEn?w.zh:w.en;$('questionPos').textContent=w.pos;
+ $('answerInput').value='';$('answerInput').placeholder=zhEn?'輸入英文單字（已提供首字母）':'輸入中文';
+ $('answerInput').dataset.prefix=zhEn?(w.en[0]||'').toLowerCase():'';
+ if(zhEn){$('answerInput').value=w.en[0]||'';$('answerInput').setSelectionRange(1,1)}
+ $('feedback').textContent='';$('feedback').className='feedback';$('progressBar').style.width=`${index/queue.length*100}%`;locked=false;$('answerInput').focus();
+}
+function submit(){
+ if(locked)return;const w=queue[index],zhEn=lastMode==='zh-en';
+ const val=norm($('answerInput').value).toLowerCase().replace(/\s+/g,' ');
+ const target=(zhEn?w.en:w.zh).toLowerCase().replace(/\s+/g,' ');
+ const ok=val===target;
+ locked=true;
+ if(quizUsesMainBank){const currentIndex=words.findIndex(x=>x.en.toLowerCase()===w.en.toLowerCase());if(currentIndex>=0)localStorage.setItem('neonVocabNextIndex',String((currentIndex+1)%words.length));}
+ if(ok){correct++;$('feedback').textContent='✓ 正確';$('feedback').className='feedback good'}
+ else{$('feedback').textContent=`✕ 正確答案：${zhEn?w.en:w.zh}`;$('feedback').className='feedback bad';sessionWrong.push(w);if(!wrong.some(x=>x.en.toLowerCase()===w.en.toLowerCase()))wrong.push(w);localStorage.setItem('neonVocabWrong',JSON.stringify(wrong))}
+ update();$('progressBar').style.width=`${(index+1)/queue.length*100}%`;$('submitAnswer').textContent='下一題';
+}
+function advance(){if(!locked){submit();return}index++;$('submitAnswer').textContent='送出';showQuestion()}
+$('submitAnswer').onclick=advance;
+$('answerInput').addEventListener('keydown',e=>{if(e.key==='Enter')advance()});
+function finish(){
+ $('quizPanel').classList.add('hidden');$('resultPanel').classList.remove('hidden');$('score').textContent=`${correct}/${queue.length}`;
+ $('retryWrong').disabled=!sessionWrong.length;$('progressBar').style.width='100%';update();
+}
+$('startQuiz').onclick=()=>{const src=$('source').value;begin(src==='wrong'?wrong:words,$('mode').value,src)};
+$('showWrong').onclick=()=>renderWrong();
+$('closeWrong').onclick=()=>$('wrongPanel').classList.add('hidden');
+function renderWrong(){
+ $('wrongPanel').classList.remove('hidden');$('wrongList').innerHTML='';
+ if(!wrong.length){$('wrongList').innerHTML='<div class="empty">目前沒有錯題</div>';return}
+ wrong.forEach((w,i)=>{const d=document.createElement('div');d.className='wordrow';[w.en,w.pos,w.zh].forEach((v,j)=>{const s=document.createElement('span');s.textContent=v;s.className=j===0?'en':j===1?'posx':'zh';d.appendChild(s)});const b=document.createElement('button');b.className='secondary';b.textContent='移除';b.onclick=()=>{wrong.splice(i,1);localStorage.setItem('neonVocabWrong',JSON.stringify(wrong));update();renderWrong()};d.appendChild(b);$('wrongList').appendChild(d)});
+}
+$('practiceWrong').onclick=()=>begin(wrong,$('mode').value,'wrong');
+$('retryWrong').onclick=()=>begin(sessionWrong,lastMode,'wrong');
+$('again').onclick=()=>begin(lastSource==='wrong'?wrong:words,lastMode,lastSource);
+$('clearWrong').onclick=()=>{wrong=[];localStorage.setItem('neonVocabWrong','[]');update();renderWrong()};
+const savedWords=localStorage.getItem('neonVocabWords'),savedWrong=localStorage.getItem('neonVocabWrong');
+try{if(savedWords)words=JSON.parse(savedWords);if(savedWrong)wrong=JSON.parse(savedWrong)}catch{}
+ if(words.length){const savedIndex=Number(localStorage.getItem('neonVocabNextIndex'));if(!Number.isInteger(savedIndex)||savedIndex<0||savedIndex>=words.length)localStorage.setItem('neonVocabNextIndex',String(Math.floor(Math.random()*words.length)))}
+ $('randomRgb').onclick=()=>{const channels=()=>Math.floor(55+Math.random()*201);const colors=[0,1,2].map(()=>`${channels()},${channels()},${channels()}`);document.documentElement.style.setProperty('--neon-c1',colors[0]);document.documentElement.style.setProperty('--neon-c2',colors[1]);document.documentElement.style.setProperty('--neon-c3',colors[2]);};
+update();
+})();
+</script>
+</body>
+</html>
